@@ -116,7 +116,8 @@
       $('#category-en').textContent = item?.en || 'FIELDS OF INQUIRY';
       $('#category-desc').textContent = item?.description || '関心のある研究領域を選んで記事を読む。';
       $('#category-crumb').textContent = cat.value ? ` / ${cat.value}` : '';
-      document.title = `${cat.value || 'カテゴリー'} | 尚友齋`;
+      document.title =
+  `${cat.value || 'カテゴリー'} | ${config?.name || '尚友齋'}`;
       document.querySelectorAll('.topic-card').forEach(a=>{
         const active = a.querySelector('[data-category-count]')?.dataset.categoryCount === cat.value;
         if (active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
