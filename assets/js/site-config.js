@@ -1,7 +1,7 @@
 const SITE_CONFIG = {
-    name: "尚友齋",
-    englishName: "SHŌYŪSAI",
-    logo: "尚",
-    subtitle: "NOTES ON THOUGHT",
-    tagline: "思想を読み、問いを記す。"
+    name: "経世論叢",
+    englishName: "KEISEI RONSOU",
+    logo: "理",
+    subtitle: "If you do not expect the unexpected, you will not find it.",
+    tagline: "「予期せぬものを予期しなければ、それを見出すことはできない」――ヘラクレイトス『断片』DK B18"
 };
