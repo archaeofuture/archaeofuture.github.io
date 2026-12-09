@@ -1,4 +1,4 @@
-const SITE_CONFIG = {
+window.SITE_CONFIG = {
     name: "経世論叢",
     englishName: "KEISEI RONSOU",
     logo: "理",
