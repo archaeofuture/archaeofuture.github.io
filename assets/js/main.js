@@ -1,6 +1,50 @@
 /* 共通機能：外部ライブラリ不要。HTMLに文字列を直接挿入せずDOMを生成する。 */
 (() => {
   'use strict';
+    // サイト設定の読み込み
+  const config = window.SITE_CONFIG;
+
+  if (config) {
+
+    // HTML要素の文字列を変更する共通関数
+    const setText = (selector, value) => {
+      document.querySelectorAll(selector).forEach(el => {
+        el.textContent = value;
+      });
+    };
+
+    // ヘッダー
+    setText('.brand strong', config.name);
+    setText('.brand-mark', config.logo);
+    setText('.brand small',
+      `${config.englishName} · ${config.subtitle}`
+    );
+
+    // フッター
+    setText('.footer-name', config.name);
+    setText('.footer-inner p', config.tagline);
+
+    // 著作権表記
+    document.querySelectorAll('.footer-inner small')
+      .forEach(el => {
+        el.textContent =
+          `© ${new Date().getFullYear()} ${config.author}`;
+      });
+
+    // ブラウザのタブに表示されるタイトル
+    document.title = document.title.replace(
+      /\s*\|\s*[^|]+$/,
+      ` | ${config.name}`
+    );
+
+    // トップページのサイト紹介
+    setText('.about-strip h2',
+      `${config.name}について`
+    );
+
+    // プロフィールの筆名
+    setText('.profile-aside h2', config.author);
+  }
   const articles = Array.isArray(window.SITE_ARTICLES) ? window.SITE_ARTICLES : [];
   const categories = window.SITE_CATEGORIES || [];
   const $ = (selector) => document.querySelector(selector);
